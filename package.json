@@ -1,0 +1,39 @@
+{
+  "name": "opium",
+  "productName": "Opium",
+  "version": "0.1.1",
+  "description": "A canvas browser where tabs fade unless they have a purpose",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "relay": "node server/relay.js",
+    "dist": "electron-builder --win dir --x64 && makensis build/installer.nsi"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Opium",
+  "build": {
+    "appId": "app.opium.browser",
+    "productName": "Opium",
+    "files": [
+      "main.js",
+      "preload.js",
+      "history.js",
+      "app/**",
+      "server/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "dir"
+    }
+  }
+}

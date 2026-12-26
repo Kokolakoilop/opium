@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src shot:; connect-src ws: wss:">
+<title>Opium</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-back" viewBox="0 0 20 20"><path d="M12 4 6 10l6 6"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></symbol>
+  <symbol id="i-reload" viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 20 20"><path d="M3 3h7l7 7-7 7-7-7zM6.5 6.5h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 20 20"><path d="M5 9h10v8H5zM7 9V6a3 3 0 0 1 6 0v3"/></symbol>
+  <symbol id="i-more" viewBox="0 0 20 20"><path d="M4.5 10h.01M10 10h.01M15.5 10h.01"/></symbol>
+  <symbol id="i-close" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 20 20"><path d="M3 8h11v9H3zM6 5h11v9"/></symbol>
+  <symbol id="i-open" viewBox="0 0 20 20"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 20 20"><path d="M6 4v12l10-6z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 20 20"><path d="M7 4v12M13 4v12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 20 20"><path d="M4 10h12"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></symbol>
+</svg>
+
+<header id="bar">
+  <nav id="canvases" aria-label="Canvases"></nav>
+  <form id="omni"><input id="omnibox" placeholder="Search or type an address" aria-label="Search or type an address" autocomplete="off" spellcheck="false"></form>
+  <div id="tools">
+    <div id="peers" aria-label="People here"></div>
+    <button id="invite" class="solid" hidden>Copy invite</button>
+    <label class="life">Fade after <select id="life"></select></label>
+    <button id="timeBtn" aria-pressed="false">Time machine</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div id="groups"></div>
+  <div id="cards"></div>
+  <div id="past"></div>
+  <div id="cursors"></div>
+  <div id="marquee" hidden></div>
+  <section id="empty" hidden>
+    <h1>An open field</h1>
+    <p>Type an address above and the page lands here as a tab you can move anywhere.</p>
+    <p>Its poppy loses petals while you ignore the tab. Give the tab a purpose, or click the poppy, and it stays.</p>
+    <dl>
+      <div><dt>Drag the background</dt><dd>Move around</dd></div>
+      <div><dt>Ctrl or ⌘ and scroll</dt><dd>Zoom</dd></div>
+      <div><dt>Shift and drag</dt><dd>Select tabs to group</dd></div>
+    </dl>
+  </section>
+</main>
+
+<div id="selbar" class="float" hidden></div>
+<div id="zoom" class="float">
+  <button id="zOut" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+  <button id="zPct" title="Back to 100%"></button>
+  <button id="zIn" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+  <button id="zFit" title="Show everything" aria-label="Show everything"><svg><use href="#i-fit"/></svg></button>
+</div>
+
+<section id="dock" hidden aria-label="Time machine">
+  <button id="play" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+  <div id="when"><strong></strong><span></span></div>
+  <div id="track"><canvas id="density"></canvas><input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Moment in time"></div>
+  <select id="range" aria-label="Time range"><option value="3600000">Last hour</option><option value="86400000" selected>Last day</option><option value="604800000">Last week</option><option value="2592000000">Last 30 days</option></select>
+  <button id="findBtn">Search pages</button>
+  <button id="restoreAll">Bring all back</button>
+  <button id="nowBtn" class="solid">Return to now</button>
+</section>
+
+<aside id="finder" hidden aria-label="Pages you have read">
+  <div class="head"><h2>Pages you have read</h2><button id="finderClose" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <input id="findBox" type="search" placeholder="Words you remember from the page" aria-label="Search pages you have read">
+  <div id="results"></div>
+  <footer>
+    <label><input type="checkbox" id="record"> Remember pages I read</label>
+    <p>Saved only on this computer, for 30 days. Pages showing a password or card field are kept without a picture or text.</p>
+    <div><button id="forgetHour">Forget last hour</button><button id="forgetAll">Forget everything</button></div>
+  </footer>
+</aside>
+
+<div id="menu" role="menu" hidden></div>
+<div id="toasts" role="status"></div>
+<dialog id="dlg"><form method="dialog"><h2></h2><p></p><div class="fields"></div><div class="row"><button value="" formnovalidate>Cancel</button><button value="ok" class="solid"></button></div></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
